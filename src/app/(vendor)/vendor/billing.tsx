@@ -275,7 +275,7 @@ function BillingBody({
           {subscription.daysUntilDue < 0
             ? `${Math.abs(subscription.daysUntilDue)} days overdue`
             : subscription.isTrialing
-              ? "Your first month is free."
+              ? "Your free trial is running."
               : `${subscription.daysUntilDue} days to go`}
         </Text>
 
@@ -423,7 +423,7 @@ function BillingBody({
                     {formatDate(invoice.periodStart)} – {formatDate(invoice.periodEnd)}
                   </Text>
                   {invoice.isTrial ? (
-                    <Text className="font-sans text-[12px] text-brand">Free first month</Text>
+                    <Text className="font-sans text-[12px] text-brand">Free trial</Text>
                   ) : null}
                 </View>
 
