@@ -32,6 +32,7 @@ const LEGAL_LINKS: readonly { label: string; url: string }[] = [
   { label: "Terms of service", url: "https://zassfood.zasstech.com/terms" },
   { label: "Privacy policy", url: "https://zassfood.zasstech.com/privacy" },
   { label: "Refund policy", url: "https://zassfood.zasstech.com/refunds" },
+  { label: "Delete my account", url: "https://zassfood.zasstech.com/delete-account" },
 ];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {

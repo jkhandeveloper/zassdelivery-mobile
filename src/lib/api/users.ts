@@ -24,6 +24,10 @@ export const userApi = {
   updateProfile: (data: UpdateProfileDto) =>
     apiPatch<UserDto>('/me', data),
 
+  /** Permanent. `confirm` is the word the person typed. */
+  deleteAccount: (confirm: string) =>
+    apiPost<{ message: string }>('/me/delete', { confirm }),
+
   getNotificationPreferences: () =>
     apiGet<NotificationPreferenceDto[]>('/me/notification-preferences'),
 

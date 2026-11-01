@@ -10,6 +10,7 @@ import {
   Plus,
   ScrollText,
   TicketPercent,
+  Trash2,
 } from "lucide-react-native";
 import * as React from "react";
 import { useForm } from "react-hook-form";
@@ -535,6 +536,12 @@ function ProfileScreen() {
             icon={<ScrollText size={18} color="#75909F" />}
             label="Terms, privacy & refunds"
             onPress={() => router.push("/legal")}
+          />
+          <Divider />
+          <LinkRow
+            icon={<Trash2 size={18} color="#75909F" />}
+            label="Delete account"
+            onPress={() => router.push("/delete-account")}
           />
         </Card>
 

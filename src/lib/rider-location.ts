@@ -1,5 +1,6 @@
 import * as Location from "expo-location";
 import * as TaskManager from "expo-task-manager";
+import { Alert } from "react-native";
 
 import { riderApi } from "@/lib/api/riders";
 import { reportRiderLocation } from "@/lib/socket";
@@ -84,6 +85,30 @@ TaskManager.defineTask(RIDER_LOCATION_TASK, async ({ data, error }) => {
 export type LocationPermission = "granted" | "foreground-only" | "denied";
 
 /**
+ * Says what background location is for, before Android is asked for it.
+ *
+ * Google Play requires this as the app's own notice, shown ahead of the system
+ * prompt and accepted with a tap, so the wording names what is collected, why,
+ * and that it continues while the app is closed. Not dismissible by tapping
+ * outside: the answer decides whether the prompt appears at all.
+ */
+function confirmBackgroundLocation(): Promise<boolean> {
+  return new Promise((resolve) => {
+    Alert.alert(
+      "Share your location during deliveries",
+      "ZassFood collects your location to show the customer where their order is, even " +
+        "when the app is closed or not in use.\n\nThis happens only while you are carrying " +
+        "an order, and stops when the delivery ends.",
+      [
+        { text: "No thanks", style: "cancel", onPress: () => resolve(false) },
+        { text: "Continue", onPress: () => resolve(true) },
+      ],
+      { cancelable: false },
+    );
+  });
+}
+
+/**
  * Asks for location, foreground first and background second.
  *
  * The two-step order is required on both platforms and is also the decent way
@@ -99,6 +124,14 @@ export async function requestLocationPermission(): Promise<LocationPermission> {
 
   if (!foreground.granted) {
     return "denied";
+  }
+
+  if ((await Location.getBackgroundPermissionsAsync()).granted) {
+    return "granted";
+  }
+
+  if (!(await confirmBackgroundLocation())) {
+    return "foreground-only";
   }
 
   const background = await Location.requestBackgroundPermissionsAsync();

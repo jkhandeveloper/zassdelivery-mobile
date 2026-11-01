@@ -5,6 +5,7 @@ import {
   HandCoins,
   LifeBuoy,
   Route,
+  Trash2,
 } from "lucide-react-native";
 import * as React from "react";
 import {
@@ -688,6 +689,12 @@ export default function Screen() {
             icon={<LifeBuoy size={18} color="#75909F" />}
             label="Help & support"
             onPress={() => router.push("/rider/support")}
+          />
+          <Divider />
+          <LinkRow
+            icon={<Trash2 size={18} color="#75909F" />}
+            label="Delete account"
+            onPress={() => router.push("/delete-account")}
           />
         </Card>
 

@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { ChevronRight, LifeBuoy, ReceiptText, Store } from "lucide-react-native";
+import { ChevronRight, LifeBuoy, ReceiptText, Store, Trash2 } from "lucide-react-native";
 import * as React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -155,6 +155,12 @@ export default function Screen() {
             icon={<LifeBuoy size={18} color="#75909F" />}
             label="Help & support"
             onPress={() => router.push("/vendor/support")}
+          />
+          <Divider />
+          <LinkRow
+            icon={<Trash2 size={18} color="#75909F" />}
+            label="Delete account"
+            onPress={() => router.push("/delete-account")}
           />
         </Card>
 
