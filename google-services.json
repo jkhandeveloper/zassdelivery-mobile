@@ -26,6 +26,25 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:609048492063:android:dcdf46bb96a7eb375a3d2a",
+        "android_client_info": {
+          "package_name": "com.zasstech.zassfood.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAafD4gAwiNRXZ4u1DgQUcXclrHQz4Irgk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:609048492063:android:22b65e190192b2355a3d2a",
         "android_client_info": {
           "package_name": "com.zasstech.zassfood.dev"
