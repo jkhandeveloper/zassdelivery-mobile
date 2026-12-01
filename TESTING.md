@@ -257,7 +257,7 @@ device. That is Apple's rule, not Expo's.
 
 1. Enrol at [developer.apple.com/programs](https://developer.apple.com/programs/).
 2. Create the app in [App Store Connect](https://appstoreconnect.apple.com) with bundle ID
-   `com.zassdeliver.app`.
+   `com.zasstech.zassfood.app`.
 
 EAS handles certificates and provisioning profiles for you — let it, rather than creating them
 by hand.

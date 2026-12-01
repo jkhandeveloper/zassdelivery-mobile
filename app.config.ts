@@ -29,9 +29,11 @@ const VARIANT = (process.env.EAS_BUILD_PROFILE ?? "development") as Variant;
  * real app on the device — and takes its data with it.
  */
 const IDENTIFIERS: Record<Variant, { id: string; name: string }> = {
-  development: { id: "com.zassdeliver.app.dev", name: "ZassFood (Dev)" },
-  preview: { id: "com.zassdeliver.app.preview", name: "ZassFood (Preview)" },
-  production: { id: "com.zassdeliver.app", name: "ZassFood" },
+  development: { id: "com.zasstech.zassfood.dev", name: "ZassFood (Dev)" },
+  preview: { id: "com.zasstech.zassfood.preview", name: "ZassFood (Preview)" },
+  // Must match the app created in the Play Console. Play locks the package
+  // name on the first upload, so this can never change again once shipped.
+  production: { id: "com.zasstech.zassfood.app", name: "ZassFood" },
 };
 
 const { id: bundleId, name: appName } = IDENTIFIERS[VARIANT];
@@ -45,10 +47,11 @@ const { id: bundleId, name: appName } = IDENTIFIERS[VARIANT];
 const ALLOW_CLEARTEXT = VARIANT !== "production";
 
 /**
- * Not a secret — it identifies the project, not the account. Written by
- * `eas init`; paste it here or into `.env` and the `eas env` environments.
+ * Not a secret — it identifies the project (@zasstech/zassfood), not the
+ * account. `eas init` can't write into a dynamic config, so it lives here;
+ * `EAS_PROJECT_ID` overrides it.
  */
-const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID || undefined;
+const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID || "74eaa4e5-5cbd-4cd4-9246-2fed3850421b";
 
 /**
  * Firebase's Android config, which is what gives the app an FCM token to
@@ -63,13 +66,15 @@ const FONTS = "./node_modules/@expo-google-fonts";
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: appName,
-  slug: "zassdeliver",
+  // The Expo account that owns the EAS project (@zasstech/zassfood).
+  owner: "zasstech",
+  slug: "zassfood",
   version: "1.0.0",
   orientation: "portrait",
   icon: "./assets/images/icon.png",
-  // Deep links: zassdeliver://order/<id>. Kept stable across variants so a
+  // Deep links: zassfood://order/<id>. Kept stable across variants so a
   // link in an SMS or a push notification resolves on any build.
-  scheme: "zassdeliver",
+  scheme: "zassfood",
   userInterfaceStyle: "automatic",
   // No `newArchEnabled`: from SDK 57 the New Architecture is the only one, so
   // the flag was dropped from the schema rather than defaulted.
